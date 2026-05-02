@@ -1,0 +1,60 @@
+# Lords Mobile Bot - Task Definitions
+# Configure priority and behavior for each automated task
+
+tasks:
+  collect:
+    enabled: true
+    priority: 1               # Higher = runs first
+    description: "Recolectar recursos de edificios del turf"
+    interval_minutes: 30      # How often to run
+    max_retries: 3
+
+  gather:
+    enabled: true
+    priority: 2
+    description: "Enviar tropas a recolectar recursos en el mapa"
+    interval_minutes: 5       # Check frequently for returned troops
+    max_retries: 3
+    settings:
+      resource_priority:      # Which resources to gather first
+        - food
+        - wood
+        - stone
+        - ore
+      troop_tier: 1           # T1 troops for gathering
+      search_radius: 50       # Tiles to search around castle
+      min_tile_level: 1
+      max_tile_level: 5
+
+  monster_hunt:
+    enabled: true
+    priority: 3
+    description: "Cazar monstruos en el mapa"
+    interval_minutes: 15      # Check energy recovery
+    max_retries: 2
+    settings:
+      max_monster_level: 2
+      hits_per_monster: 1     # Save energy
+      search_radius: 30
+
+  shield:
+    enabled: true
+    priority: 0               # Highest priority (safety)
+    description: "Monitorear y gestionar shield"
+    interval_minutes: 5
+    max_retries: 1
+    settings:
+      auto_shield: false      # Set true to auto-activate shield
+      shield_hours: 8         # Shield duration to activate
+      alert_minutes: 30       # Alert when X minutes remaining
+
+  daily:
+    enabled: true
+    priority: 4
+    description: "Completar y reclamar quests diarias"
+    interval_minutes: 60
+    max_retries: 2
+    settings:
+      claim_rewards: true
+      guild_quests: true
+      vip_quests: true

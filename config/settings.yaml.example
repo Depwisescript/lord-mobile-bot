@@ -1,0 +1,58 @@
+# Lords Mobile Bot - Settings Template
+# Copy this file to settings.yaml and fill in your values:
+#   cp settings.yaml.example settings.yaml
+
+# ADB Connection
+adb:
+  host: "localhost"
+  port: 5555
+  timeout: 10
+  reconnect_attempts: 5
+  reconnect_delay: 5
+
+# Screen settings (must match Redroid config in docker-compose.yml)
+screen:
+  width: 720
+  height: 1280
+  screenshot_format: "jpeg"
+  screenshot_quality: 80
+
+# Vision settings
+vision:
+  match_threshold: 0.80
+  ocr_language: "eng"
+  cache_screenshots: true
+  max_cache_age: 2
+
+# Telegram bot - GET YOUR TOKEN FROM @BotFather
+telegram:
+  token: "YOUR_BOT_TOKEN_HERE"
+  admin_ids:
+    - 123456789              # YOUR TELEGRAM USER ID
+  send_screenshots: true
+  alert_on_error: true
+  alert_on_shield_low: true
+  shield_alert_minutes: 30
+
+# Game settings
+game:
+  package: "com.igg.android.lordsmobile"
+  activity: "com.igg.android.lordsmobile.MainActivity"
+  preferred_resources:
+    - "food"
+    - "wood"
+    - "stone"
+    - "ore"
+    - "gold"
+  troop_tier: 1
+  max_marches: 4
+  monster_hunt_level: 1
+  monster_hunt_energy: 1
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/bot.log"
+  max_size_mb: 10
+  backup_count: 5
+  screenshot_on_error: true

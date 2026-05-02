@@ -1,0 +1,24 @@
+# Lords Mobile Bot - Dependencies (optimized for low RAM)
+
+# Vision & Image Processing
+opencv-python-headless==4.10.0.84   # No GUI, minimal weight (~80MB)
+numpy>=1.26.4,<2.0                   # Required by OpenCV
+Pillow>=10.3.0                       # Image manipulation
+
+# OCR (lightweight - uses system Tesseract CLI)
+pytesseract>=0.3.10
+
+# Configuration
+PyYAML>=6.0.1
+
+# Telegram Bot (remote control)
+python-telegram-bot>=21.3
+
+# Scheduling
+schedule>=1.2.2
+
+# ADB communication
+pure-python-adb>=0.3.0.dev0
+
+# Utilities
+colorlog>=6.8.2                      # Colored logging

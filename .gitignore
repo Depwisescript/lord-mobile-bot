@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment / Secrets
+.env
+config/settings.yaml
+
+# Redroid data (large)
+redroid-data/
+
+# Logs
+logs/*.log
+logs/*.jpg
+logs/*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Templates (user-specific, captured from their own game)
+# Keep the directory structure but not the actual images
+templates/buttons/*.png
+templates/buttons/*.jpg
+templates/icons/*.png
+templates/icons/*.jpg
+templates/screens/*.png
+templates/screens/*.jpg
+templates/monsters/*.png
+templates/monsters/*.jpg

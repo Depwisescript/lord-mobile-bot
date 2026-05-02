@@ -1,0 +1,59 @@
+# Lords Mobile Bot - Activity Schedules
+# Simulates realistic human play patterns to avoid detection
+
+# Session definitions
+sessions:
+  morning:
+    enabled: true
+    start: "07:00"
+    end: "09:30"
+    tasks:
+      - collect
+      - gather
+      - daily
+
+  afternoon:
+    enabled: true
+    start: "13:00"
+    end: "16:00"
+    tasks:
+      - gather
+      - monster_hunt
+      - collect
+
+  evening:
+    enabled: true
+    start: "20:00"
+    end: "23:30"
+    tasks:
+      - gather
+      - monster_hunt
+      - collect
+      - shield
+
+# Anti-detection timing
+anti_detection:
+  # Add random variance to session start/end times
+  time_variance_minutes: 30
+
+  # Random rest days per week (bot won't run)
+  rest_days_per_week: 1
+
+  # Minimum pause between tasks (seconds)
+  min_task_pause: 5
+  max_task_pause: 30
+
+  # Simulate "idle" periods within sessions (seconds)
+  idle_min_duration: 30
+  idle_max_duration: 180
+  idle_probability: 0.15    # 15% chance of random idle between actions
+
+  # Simulate reading/thinking before actions (seconds)
+  think_min: 0.5
+  think_max: 3.0
+
+  # Error simulation probability (tap wrong spot, cancel, retry)
+  mistake_probability: 0.05  # 5% chance
+
+# Timezone for schedule (use your game timezone)
+timezone: "America/Bogota"
